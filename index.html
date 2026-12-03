@@ -31,7 +31,6 @@
       color: #f8fafc;
       font-feature-settings: "palt";
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0f172a; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
@@ -54,7 +53,7 @@
       <div>
         <div class="flex items-center gap-2">
           <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">社有車運行記録</h1>
-          <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-sky-400 border border-slate-700">v2026.12.03-1925</span>
+          <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-sky-400 border border-slate-700">v2026.12.03-1956</span>
         </div>
         <p class="text-[11px] text-slate-400 hidden sm:block">アルコール・日常点検・走行距離管理システム</p>
       </div>
@@ -62,7 +61,7 @@
 
     <div class="flex items-center gap-1.5 sm:gap-2">
       <!-- Sync Status Pill -->
-      <button onclick="syncFromCloud(true)" id="sync-status-btn" title="スプレッドシートと同期"
+      <button type="button" onclick="syncFromCloud(true)" id="sync-status-btn" title="スプレッドシートと同期"
         class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition">
         <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-300"></span>
         <span id="sync-label">ローカル保存モード</span>
@@ -70,19 +69,19 @@
       </button>
 
       <!-- Data I/O Modal Trigger -->
-      <button onclick="openModal('io-modal')" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
+      <button type="button" onclick="openModal('io-modal')" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
         <i data-lucide="database" class="w-3.5 h-3.5 text-emerald-400"></i>
         <span class="hidden md:inline">データ入出力</span>
       </button>
 
       <!-- Settings / Sheets URL Trigger -->
-      <button onclick="openModal('settings-modal')" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
+      <button type="button" onclick="openModal('settings-modal')" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
         <i data-lucide="settings" class="w-3.5 h-3.5 text-sky-400"></i>
         <span class="hidden md:inline">マスタ・連携設定</span>
       </button>
 
       <!-- Help Trigger -->
-      <button onclick="openModal('help-modal')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition" title="ヘルプ・仕様">
+      <button type="button" onclick="openModal('help-modal')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition" title="ヘルプ・仕様">
         <i data-lucide="help-circle" class="w-4 h-4"></i>
       </button>
     </div>
@@ -91,12 +90,15 @@
   <!-- Sticky Active Vehicle & Record Status Banner -->
   <div class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
     <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
+      <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial">
         <!-- Quick Vehicle Selector -->
-        <div class="flex flex-col">
+        <div class="flex flex-col min-w-0 flex-1 sm:flex-initial">
           <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">対象車両（QR切替可）</span>
           <select id="sticky-vehicle-select" onchange="handleVehicleSwitch(this.value)"
-            class="mt-0.5 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-sm font-semibold text-white focus:outline-none focus:border-sky-400">
+            class="mt-0.5 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-white focus:outline-none focus:border-sky-400 max-w-full">
+            <option value="V01">V01: デミオ 621（郡山510な 621）</option>
+            <option value="V02">V02: プロボックス 104（郡山400あ 104）</option>
+            <option value="V03">V03: プリウス 882（郡山300さ 882）</option>
           </select>
         </div>
 
@@ -116,7 +118,7 @@
         <span id="sticky-status-badge" class="px-3 py-1 rounded-full text-xs font-bold border bg-sky-500/10 text-sky-400 border-sky-500/30">
           新規入力
         </span>
-        <button onclick="startNewRecordForCurrentVehicle()" class="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+        <button type="button" onclick="startNewRecordForCurrentVehicle()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
           <i data-lucide="plus" class="w-3.5 h-3.5 text-emerald-400"></i>
           <span>新規出発</span>
         </button>
@@ -125,16 +127,16 @@
 
     <!-- Main Navigation Tabs -->
     <div class="max-w-5xl mx-auto px-4 flex border-t border-slate-800/80">
-      <button onclick="switchTab('form')" id="tab-btn-form"
+      <button type="button" onclick="switchTab('form')" id="tab-btn-form"
         class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold border-b-2 border-sky-400 text-sky-400 transition">
         <i data-lucide="clipboard-edit" class="w-4 h-4"></i>
         <span>入力・修正フォーム</span>
       </button>
-      <button onclick="switchTab('list')" id="tab-btn-list"
+      <button type="button" onclick="switchTab('list')" id="tab-btn-list"
         class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
         <i data-lucide="list-checks" class="w-4 h-4"></i>
         <span>一覧・集計</span>
-        <span id="active-trips-count" class="ml-1 px-1.5 py-0.2 rounded-full text-[11px] font-mono bg-amber-400/20 text-amber-300 border border-amber-400/30">0</span>
+        <span id="active-trips-count" class="ml-1 px-1.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-400/20 text-amber-300 border border-amber-400/30">0</span>
       </button>
     </div>
   </div>
@@ -154,7 +156,7 @@
             <p id="vehicle-ongoing-desc" class="text-xs text-amber-300/80 mt-0.5"></p>
           </div>
         </div>
-        <button onclick="loadOngoingForCurrentVehicle()" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs hover:bg-amber-300 transition">
+        <button type="button" onclick="loadOngoingForCurrentVehicle()" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs hover:bg-amber-300 transition">
           この運行中の帰社入力へ切替
         </button>
       </div>
@@ -407,3 +409,1433 @@
           <div class="flex items-center gap-2 border-b border-slate-800 pb-3">
             <span class="w-6 h-6 rounded-md bg-sky-500/15 text-sky-400 flex items-center justify-center font-mono text-xs font-bold">5</span>
             <h2 class="text-base font-bold text-white">安全運転管理者・車両写真（任意添付）</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">安全運転管理者氏名</label>
+              <input type="text" id="f_safety_manager_name" list="manager-datalist" placeholder="安全運転管理者氏名を入力（確認印不要）"
+                class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none" />
+              <datalist id="manager-datalist"></datalist>
+              <p class="text-[11px] text-slate-400 mt-1">※デジタル確認印は不要です。氏名のみ記録します。</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">車両写真（複数枚可・任意）</label>
+              <div class="flex items-center gap-2">
+                <label class="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-slate-950 border border-dashed border-slate-700 hover:border-sky-400 text-xs text-slate-300 cursor-pointer transition">
+                  <i data-lucide="camera" class="w-4 h-4 text-sky-400"></i>
+                  <span>写真を選択 / カメラ撮影</span>
+                  <input type="file" id="photo-file-input" accept="image/*" multiple onchange="handlePhotoUpload(event)" class="hidden" />
+                </label>
+                <button type="button" onclick="openModal('photo-url-modal')" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700">
+                  URL追加
+                </button>
+              </div>
+              <div id="photo-preview-list" class="mt-2.5 flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Action Bar -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <div class="text-xs text-slate-400">
+            <span class="text-amber-300 font-semibold">自動ステータス判定:</span>
+            「帰社時間」と「今回走行距離」が両方入力されると <span class="text-emerald-400 font-bold">完了</span>、未入力の場合は <span class="text-amber-300 font-bold">運行中</span> として保存されます。
+          </div>
+
+          <div class="flex items-center gap-3 w-full sm:w-auto">
+            <button type="button" onclick="startNewRecordForCurrentVehicle()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-lg text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+              入力クリア
+            </button>
+            <button type="submit" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-sm font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-lg shadow-sky-500/20 transition">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>運行記録を保存する</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== TAB 2: LIST & ANALYTICS ==================== -->
+    <section id="view-list" class="hidden space-y-6">
+
+      <!-- Ongoing Trips Section -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+            <h2 class="text-base font-bold text-white">現在「運行中」の車両一覧</h2>
+          </div>
+          <span class="text-xs text-slate-400">タップして帰社入力・修正へ</span>
+        </div>
+        <div id="ongoing-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Summary Cards (Vehicle & Monthly) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Vehicle Summary -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <i data-lucide="car-front" class="w-4 h-4 text-sky-400"></i>
+            <span>車両別 累計走行距離・運行回数</span>
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-800 text-slate-400">
+                  <th class="py-2 px-2">車両</th>
+                  <th class="py-2 px-2 text-right">回数</th>
+                  <th class="py-2 px-2 text-right">累計距離</th>
+                  <th class="py-2 px-2 text-right">最新メーター</th>
+                </tr>
+              </thead>
+              <tbody id="vehicle-summary-tbody" class="divide-y divide-slate-800/60"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Monthly Summary -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <i data-lucide="calendar-range" class="w-4 h-4 text-emerald-400"></i>
+            <span>月別 運行集計</span>
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-800 text-slate-400">
+                  <th class="py-2 px-2">対象年月</th>
+                  <th class="py-2 px-2 text-right">運行件数</th>
+                  <th class="py-2 px-2 text-right">合計走行距離</th>
+                  <th class="py-2 px-2 text-right">点検個別報告</th>
+                </tr>
+              </thead>
+              <tbody id="monthly-summary-tbody" class="divide-y divide-slate-800/60"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Records Table -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="history" class="w-4 h-4 text-sky-400"></i>
+            <span>運行記録履歴（タップで修正・補完）</span>
+          </h3>
+          <div class="flex items-center gap-2">
+            <select id="filter-vehicle" onchange="renderRecordsTable()" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
+              <option value="ALL">すべての車両</option>
+            </select>
+            <select id="filter-status" onchange="renderRecordsTable()" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
+              <option value="ALL">全ステータス</option>
+              <option value="運行中">運行中のみ</option>
+              <option value="完了">完了のみ</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 bg-slate-950/50">
+                <th class="py-2.5 px-3">状態</th>
+                <th class="py-2.5 px-3">日付 / 時間</th>
+                <th class="py-2.5 px-3">車両</th>
+                <th class="py-2.5 px-3">運転者 / 部署</th>
+                <th class="py-2.5 px-3">行先</th>
+                <th class="py-2.5 px-3 text-right">走行距離</th>
+                <th class="py-2.5 px-3 text-center">操作</th>
+              </tr>
+            </thead>
+            <tbody id="records-tbody" class="divide-y divide-slate-800/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL 1: DATA I/O & INSPECTOR ==================== -->
+  <div id="io-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="database" class="w-5 h-5 text-emerald-400"></i>
+          <h3 class="text-base font-bold text-white">データ入出力・エクスポート・インスペクタ</h3>
+        </div>
+        <button type="button" onclick="closeModal('io-modal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 text-sm">
+        <!-- Import Zone -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">1. ファイル読み込み（CSV / JSON）</h4>
+          <div id="drop-zone" onclick="triggerFileImport()"
+            class="border-2 border-dashed border-slate-700 hover:border-sky-400 bg-slate-950/60 rounded-xl p-5 text-center cursor-pointer transition">
+            <i data-lucide="upload-cloud" class="w-8 h-8 text-sky-400 mx-auto mb-2"></i>
+            <p class="text-sm font-semibold text-slate-200">クリックしてファイルを選択、またはここにドラッグ＆ドロップ</p>
+            <p class="text-xs text-slate-400 mt-1">対応形式: <span class="font-mono text-sky-400">.csv</span> / <span class="font-mono text-sky-400">.json</span>（スプレッドシート出力形式・バックアップJSON）</p>
+            <input type="file" id="fallback-file-input" accept=".csv,.json" onchange="handleFallbackFileInput(event)" class="hidden" />
+          </div>
+        </div>
+
+        <!-- Export Settings & Save -->
+        <div class="space-y-3 border-t border-slate-800 pt-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">2. ファイル出力・保存先指定</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs text-slate-400 mb-1">出力ファイル名</label>
+              <input type="text" id="export-filename" value="社有車運行記録_20261203"
+                class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-white focus:border-sky-400 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">出力形式</label>
+              <select id="export-format" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-white">
+                <option value="csv">CSV（Excel/Sheets用）</option>
+                <option value="json">JSON（完全バックアップ）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="exportDataWithPicker()" class="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+              <i data-lucide="folder-down" class="w-4 h-4"></i>
+              <span>保存先を指定して保存</span>
+            </button>
+            <button type="button" onclick="exportDataDirectDownload()" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+              <i data-lucide="download" class="w-4 h-4 text-sky-400"></i>
+              <span>標準ダウンロード</span>
+            </button>
+            <button type="button" onclick="openDataInNewTab()" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+              <i data-lucide="external-link" class="w-4 h-4 text-amber-300"></i>
+              <span>別タブで開いて保存</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Data Inspector -->
+        <div class="space-y-2 border-t border-slate-800 pt-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">3. データ整合性インスペクタ（24項目検証）</h4>
+            <button type="button" onclick="runDataInspector()" class="text-xs text-sky-400 hover:underline">再検証を実行</button>
+          </div>
+          <pre id="inspector-output" class="bg-slate-950 border border-slate-800 rounded-lg p-3 text-[11px] font-mono text-slate-300 max-h-40 overflow-y-auto"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: SETTINGS & QR GENERATOR ==================== -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="settings" class="w-5 h-5 text-sky-400"></i>
+          <h3 class="text-base font-bold text-white">Googleスプレッドシート連携・マスタ・QRコード発行</h3>
+        </div>
+        <button type="button" onclick="closeModal('settings-modal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 text-sm">
+        <!-- Google Sheets GAS Endpoint -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-slate-300">Google Apps Script WebアプリURL（スプレッドシート自動同期用）</label>
+          <div class="flex gap-2">
+            <input type="url" id="gas-endpoint-input" placeholder="https://script.google.com/macros/s/xxxxx/exec"
+              class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-white focus:border-sky-400 focus:outline-none" />
+            <button type="button" onclick="saveGasEndpoint()" class="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs">
+              保存・接続
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400">※空欄の場合はブラウザ（localStorage）に自動保存されます。URLを設定するとスプレッドシートへリアルタイム同期します。</p>
+        </div>
+
+        <!-- Vehicle Master Editor -->
+        <div class="space-y-2 border-t border-slate-800 pt-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold text-slate-300">車両マスタ管理（車両ID / 車種・ナンバー / 現在メーター）</h4>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="resetDefaultMasters()" class="text-xs text-slate-400 hover:text-slate-200 underline">
+                初期マスタ復元
+              </button>
+              <button type="button" onclick="addVehicleMasterRow()" class="text-xs text-emerald-400 hover:underline flex items-center gap-1">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>車両を追加
+              </button>
+            </div>
+          </div>
+          <div id="vehicle-master-list" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- QR Code URL Generator -->
+        <div class="space-y-2 border-t border-slate-800 pt-4">
+          <h4 class="text-xs font-bold text-slate-300">車両別QRコード用URL（車内掲示用）</h4>
+          <p class="text-[11px] text-slate-400">各車両に掲示するQRコードには以下のURLを埋め込みます。アクセスすると該当車両が自動選択されます。</p>
+          <div id="qr-url-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: PHOTO URL INPUT ==================== -->
+  <div id="photo-url-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-sm font-bold text-white">車両写真URLの追加</h3>
+        <button type="button" onclick="closeModal('photo-url-modal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="space-y-2">
+        <label class="block text-xs text-slate-300">画像URL（Google Drive共有リンク等）</label>
+        <input type="url" id="photo-url-input-field" placeholder="https://..."
+          class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-white focus:border-sky-400 focus:outline-none" />
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeModal('photo-url-modal')" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 text-slate-300">キャンセル</button>
+        <button type="button" onclick="confirmAddPhotoUrl()" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950">追加する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: HELP ==================== -->
+  <div id="help-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2">
+          <h3 class="text-base font-bold text-white">システム仕様・操作ガイド</h3>
+          <span class="font-mono text-xs px-2 py-0.5 rounded bg-slate-800 text-sky-400">v2026.12.03-1956</span>
+        </div>
+        <button type="button" onclick="closeModal('help-modal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+        <p><strong class="text-sky-400">1. QRコードからの直接起動:</strong> URL末尾に <code class="font-mono bg-slate-950 px-1 py-0.5 rounded">?vehicle=V01</code> を付与してアクセスすると、対象車両が自動選択され、前回メーター値がセットされます。</p>
+        <p><strong class="text-emerald-400">2. 運行中・完了の自動判定:</strong> 出発時のみ入力して保存すると「運行中」になり、帰社後に「帰社時間」と「今回走行距離」を入力して保存すると自動的に「完了」へ更新されます。</p>
+        <p><strong class="text-amber-300">3. 車両点検11項目:</strong> 通常は「一括（異常なし）」のまま保存できます。給油・洗車・不具合がある場合は「個別入力」に切り替えて対象項目を選択してください。</p>
+        <p><strong class="text-rose-400">4. アルコール検知警告:</strong> 0.00を超える値が入力された場合は画面上に警告バナーを表示します（記録自体はブロックせず保存可能です）。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container (Bottom Right) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <script>
+    // ==========================================
+    // 1. CONSTANTS & DEFAULT MASTER DATA
+    // ==========================================
+    const INSPECTION_ITEMS = [
+      'ボディ', 'ハンドル', 'ブレーキ', 'ライト', 'ランプ',
+      'ミラー類', 'パネル', 'タイヤ', 'オイル', '給油', '洗車'
+    ];
+
+    const DEFAULT_VEHICLES = [
+      { vehicle_id: 'V01', display_name: 'デミオ 621（郡山510な 621）', current_odometer_km: 45210 },
+      { vehicle_id: 'V02', display_name: 'プロボックス 104（郡山400あ 104）', current_odometer_km: 82450 },
+      { vehicle_id: 'V03', display_name: 'プリウス 882（郡山300さ 882）', current_odometer_km: 31900 },
+    ];
+
+    const DEFAULT_EMPLOYEES = [
+      { employee_id: 'E001', department: '営業部', employee_name: '佐藤 健一', is_safety_manager: true },
+      { employee_id: 'E002', department: '総務部', employee_name: '鈴木 美咲', is_safety_manager: true },
+      { employee_id: 'E003', department: '技術部', employee_name: '高橋 誠', is_safety_manager: false },
+    ];
+
+    const STORAGE_KEYS = {
+      RECORDS: 'fleetlog_records_v1',
+      VEHICLES: 'fleetlog_vehicles_v1',
+      EMPLOYEES: 'fleetlog_employees_v1',
+      GAS_URL: 'fleetlog_gas_url_v1',
+    };
+
+    // App State
+    let state = {
+      vehicles: [...DEFAULT_VEHICLES],
+      employees: [...DEFAULT_EMPLOYEES],
+      records: [],
+      selectedVehicleId: 'V01',
+      editingLogId: null,
+      depCheckMode: '一括',
+      retCheckMode: '一括',
+      depSelectedItems: new Set(),
+      retSelectedItems: new Set(),
+      photoUrls: [],
+      gasUrl: '',
+    };
+
+    let isInitialized = false;
+
+    // ==========================================
+    // 2. INITIALIZATION (ROBUST FOR PREVIEW & STANDALONE)
+    // ==========================================
+    async function initApp() {
+      if (isInitialized) return;
+      isInitialized = true;
+
+      loadFromLocalStorage();
+      buildInspectionGrids();
+      populateMasterSelects();
+
+      // Check URL Query Parameter (?vehicle=V01)
+      const params = new URLSearchParams(window.location.search);
+      const queryVehicle = params.get('vehicle');
+      if (queryVehicle && state.vehicles.some(v => v.vehicle_id === queryVehicle)) {
+        state.selectedVehicleId = queryVehicle;
+      } else if (state.vehicles.length > 0) {
+        state.selectedVehicleId = state.vehicles[0].vehicle_id;
+      }
+
+      const stickySelect = document.getElementById('sticky-vehicle-select');
+      if (stickySelect) {
+        stickySelect.value = state.selectedVehicleId;
+      }
+
+      if (state.gasUrl) {
+        document.getElementById('gas-endpoint-input').value = state.gasUrl;
+        updateSyncBadge('connected', 'スプレッドシート連携中');
+        await syncFromCloud(false);
+      }
+
+      startNewRecordForCurrentVehicle();
+      refreshAllViews();
+      setupDragAndDrop();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+
+    function loadFromLocalStorage() {
+      try {
+        const savedVehicles = localStorage.getItem(STORAGE_KEYS.VEHICLES);
+        const savedEmployees = localStorage.getItem(STORAGE_KEYS.EMPLOYEES);
+        const savedRecords = localStorage.getItem(STORAGE_KEYS.RECORDS);
+        const savedGasUrl = localStorage.getItem(STORAGE_KEYS.GAS_URL);
+
+        const parsedVehicles = savedVehicles ? JSON.parse(savedVehicles) : null;
+        state.vehicles = (Array.isArray(parsedVehicles) && parsedVehicles.length > 0)
+          ? parsedVehicles
+          : JSON.parse(JSON.stringify(DEFAULT_VEHICLES));
+
+        const parsedEmployees = savedEmployees ? JSON.parse(savedEmployees) : null;
+        state.employees = (Array.isArray(parsedEmployees) && parsedEmployees.length > 0)
+          ? parsedEmployees
+          : JSON.parse(JSON.stringify(DEFAULT_EMPLOYEES));
+
+        const parsedRecords = savedRecords ? JSON.parse(savedRecords) : null;
+        state.records = Array.isArray(parsedRecords) ? parsedRecords : [];
+        state.gasUrl = savedGasUrl || '';
+
+        // Persist defaults if storage was empty
+        saveToLocalStorage();
+      } catch (e) {
+        state.vehicles = JSON.parse(JSON.stringify(DEFAULT_VEHICLES));
+        state.employees = JSON.parse(JSON.stringify(DEFAULT_EMPLOYEES));
+        state.records = [];
+      }
+    }
+
+    function saveToLocalStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.VEHICLES, JSON.stringify(state.vehicles));
+        localStorage.setItem(STORAGE_KEYS.EMPLOYEES, JSON.stringify(state.employees));
+        localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(state.records));
+      } catch (e) {
+        // Ignore storage quota errors in restricted sandboxes
+      }
+    }
+
+    // ==========================================
+    // 3. UI & FORM LOGIC
+    // ==========================================
+    function buildInspectionGrids() {
+      ['dep', 'ret'].forEach(prefix => {
+        const container = document.getElementById(`${prefix}-items-grid`);
+        if (!container) return;
+        container.innerHTML = INSPECTION_ITEMS.map(item => `
+          <button type="button" data-item="${item}" onclick="toggleInspectionItem('${prefix}', '${item}', this)"
+            class="px-2 py-1.5 rounded text-xs font-medium border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 text-center transition">
+            ${item}
+          </button>
+        `).join('');
+      });
+    }
+
+    function populateMasterSelects() {
+      // Ensure vehicles never become empty
+      if (!Array.isArray(state.vehicles) || state.vehicles.length === 0) {
+        state.vehicles = JSON.parse(JSON.stringify(DEFAULT_VEHICLES));
+      }
+
+      const stickySel = document.getElementById('sticky-vehicle-select');
+      const filterSel = document.getElementById('filter-vehicle');
+
+      if (stickySel) {
+        stickySel.innerHTML = state.vehicles.map(v =>
+          `<option value="${v.vehicle_id}">${v.vehicle_id}: ${v.display_name}</option>`
+        ).join('');
+        if (!state.vehicles.some(v => v.vehicle_id === state.selectedVehicleId)) {
+          state.selectedVehicleId = state.vehicles[0].vehicle_id;
+        }
+        stickySel.value = state.selectedVehicleId;
+      }
+
+      if (filterSel) {
+        filterSel.innerHTML = `<option value="ALL">すべての車両</option>` + state.vehicles.map(v =>
+          `<option value="${v.vehicle_id}">${v.display_name}</option>`
+        ).join('');
+      }
+
+      // Datalists for Dept, Employee, Safety Manager
+      const depts = [...new Set(state.employees.map(e => e.department).filter(Boolean))];
+      document.getElementById('dept-datalist').innerHTML = depts.map(d => `<option value="${d}">`).join('');
+      document.getElementById('employee-datalist').innerHTML = state.employees.map(e =>
+        `<option value="${e.employee_name}">${e.department}</option>`
+      ).join('');
+      document.getElementById('manager-datalist').innerHTML = state.employees
+        .filter(e => e.is_safety_manager)
+        .map(e => `<option value="${e.employee_name}">`).join('');
+    }
+
+    function onDriverInput(name) {
+      const emp = state.employees.find(e => e.employee_name === name.trim());
+      if (emp && !document.getElementById('f_department').value) {
+        document.getElementById('f_department').value = emp.department;
+      }
+      updateStickyBanner();
+    }
+
+    function handleVehicleSwitch(vehicleId) {
+      state.selectedVehicleId = vehicleId;
+      startNewRecordForCurrentVehicle();
+      checkOngoingForSelectedVehicle();
+    }
+
+    function checkOngoingForSelectedVehicle() {
+      const ongoing = state.records.find(r => r.vehicle_id === state.selectedVehicleId && r.status === '運行中');
+      const alertBox = document.getElementById('vehicle-ongoing-alert');
+      if (ongoing && state.editingLogId !== ongoing.log_id) {
+        document.getElementById('vehicle-ongoing-desc').textContent =
+          `${ongoing.trip_date} ${ongoing.departure_time || ''}出発 / 運転者: ${ongoing.driver_name}（行先: ${ongoing.destination}）`;
+        alertBox.classList.remove('hidden');
+      } else {
+        alertBox.classList.add('hidden');
+      }
+    }
+
+    function loadOngoingForCurrentVehicle() {
+      const ongoing = state.records.find(r => r.vehicle_id === state.selectedVehicleId && r.status === '運行中');
+      if (ongoing) {
+        loadRecordIntoForm(ongoing.log_id);
+        showToast('運行中レコードを読み込みました。帰社情報を入力してください。', 'info');
+      }
+    }
+
+    function startNewRecordForCurrentVehicle() {
+      state.editingLogId = null;
+      document.getElementById('f_log_id').value = '';
+      document.getElementById('form-mode-label').textContent = 'MODE: NEW';
+
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('f_trip_date').value = today;
+      document.getElementById('f_department').value = '';
+      document.getElementById('f_driver_name').value = '';
+      document.getElementById('f_destination').value = '';
+
+      // Set latest odometer from vehicle master or latest completed record
+      const vehicle = state.vehicles.find(v => v.vehicle_id === state.selectedVehicleId);
+      const latestRec = state.records
+        .filter(r => r.vehicle_id === state.selectedVehicleId && r.curr_odometer_km !== '' && r.curr_odometer_km !== null)
+        .sort((a, b) => Number(b.curr_odometer_km) - Number(a.curr_odometer_km))[0];
+      const prevOdo = latestRec ? latestRec.curr_odometer_km : (vehicle ? vehicle.current_odometer_km : 0);
+
+      document.getElementById('f_prev_odometer_km').value = prevOdo;
+      document.getElementById('f_curr_odometer_km').value = '';
+      recalcDistance();
+
+      document.getElementById('f_pre_drive_checked').checked = false;
+      document.getElementById('f_departure_time').value = '';
+      document.getElementById('f_departure_alcohol_val').value = '0.00';
+      document.getElementById('f_departure_visual_checker').value = '';
+      setCheckMode('dep', '一括');
+      state.depSelectedItems.clear();
+      document.getElementById('f_departure_check_note').value = '';
+      resetInspectionButtons('dep');
+
+      document.getElementById('f_return_time').value = '';
+      document.getElementById('f_return_alcohol_val').value = '0.00';
+      document.getElementById('f_return_visual_checker').value = '';
+      setCheckMode('ret', '一括');
+      state.retSelectedItems.clear();
+      document.getElementById('f_return_check_note').value = '';
+      resetInspectionButtons('ret');
+
+      document.getElementById('f_safety_manager_name').value = '';
+      state.photoUrls = [];
+      renderPhotoPreviews();
+      checkAlcoholWarning('dep');
+      checkAlcoholWarning('ret');
+      updateStickyBanner();
+      checkOngoingForSelectedVehicle();
+    }
+
+    function loadRecordIntoForm(logId) {
+      const rec = state.records.find(r => r.log_id === logId);
+      if (!rec) return;
+
+      state.editingLogId = rec.log_id;
+      state.selectedVehicleId = rec.vehicle_id;
+      document.getElementById('sticky-vehicle-select').value = rec.vehicle_id;
+      document.getElementById('f_log_id').value = rec.log_id;
+      document.getElementById('form-mode-label').textContent = `EDIT: ${rec.log_id}`;
+
+      document.getElementById('f_trip_date').value = rec.trip_date || '';
+      document.getElementById('f_department').value = rec.department || '';
+      document.getElementById('f_driver_name').value = rec.driver_name || '';
+      document.getElementById('f_destination').value = rec.destination || '';
+      document.getElementById('f_prev_odometer_km').value = rec.prev_odometer_km ?? '';
+      document.getElementById('f_curr_odometer_km').value = rec.curr_odometer_km ?? '';
+      recalcDistance();
+
+      document.getElementById('f_pre_drive_checked').checked = Boolean(rec.pre_drive_checked);
+      document.getElementById('f_departure_time').value = rec.departure_time || '';
+      document.getElementById('f_departure_alcohol_val').value = Number(rec.departure_alcohol_val || 0).toFixed(2);
+      document.getElementById('f_departure_visual_checker').value = rec.departure_visual_checker || '';
+      setCheckMode('dep', rec.departure_check_mode || '一括');
+      restoreInspectionDetail('dep', rec.departure_check_mode, rec.departure_check_detail);
+
+      document.getElementById('f_return_time').value = rec.return_time || '';
+      document.getElementById('f_return_alcohol_val').value = Number(rec.return_alcohol_val || 0).toFixed(2);
+      document.getElementById('f_return_visual_checker').value = rec.return_visual_checker || '';
+      setCheckMode('ret', rec.return_check_mode || '一括');
+      restoreInspectionDetail('ret', rec.return_check_mode, rec.return_check_detail);
+
+      document.getElementById('f_safety_manager_name').value = rec.safety_manager_name || '';
+      state.photoUrls = Array.isArray(rec.photo_urls)
+        ? [...rec.photo_urls]
+        : (rec.photo_urls ? String(rec.photo_urls).split(',').map(s => s.trim()).filter(Boolean) : []);
+      renderPhotoPreviews();
+
+      checkAlcoholWarning('dep');
+      checkAlcoholWarning('ret');
+      updateStickyBanner();
+      checkOngoingForSelectedVehicle();
+      switchTab('form');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function recalcDistance() {
+      const prev = parseFloat(document.getElementById('f_prev_odometer_km').value);
+      const curr = parseFloat(document.getElementById('f_curr_odometer_km').value);
+      const disp = document.getElementById('f_distance_display');
+      const warn = document.getElementById('distance-warning-tag');
+
+      if (!isNaN(prev) && !isNaN(curr)) {
+        const diff = Math.round((curr - prev) * 10) / 10;
+        disp.textContent = `${diff.toLocaleString()} km`;
+        if (diff < 0) {
+          disp.className = 'text-rose-400 font-bold';
+          warn.classList.remove('hidden');
+        } else {
+          disp.className = 'text-emerald-400 font-bold';
+          warn.classList.add('hidden');
+        }
+      } else {
+        disp.textContent = '-- km';
+        disp.className = 'text-slate-400';
+        warn.classList.add('hidden');
+      }
+      updateStickyBanner();
+    }
+
+    function checkAlcoholWarning(prefix) {
+      const val = parseFloat(document.getElementById(`f_${prefix === 'dep' ? 'departure' : 'return'}_alcohol_val`).value);
+      const alertEl = document.getElementById(`${prefix}-alcohol-alert`);
+      if (!isNaN(val) && val > 0) {
+        alertEl.classList.remove('hidden');
+      } else {
+        alertEl.classList.add('hidden');
+      }
+    }
+
+    function setNowTime(inputId) {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById(inputId).value = `${hh}:${mm}`;
+      updateStickyBanner();
+    }
+
+    function copyDepartureChecker() {
+      const depChecker = document.getElementById('f_departure_visual_checker').value;
+      if (!depChecker) {
+        showToast('出発目視確認者が未入力です', 'warning');
+        return;
+      }
+      document.getElementById('f_return_visual_checker').value = depChecker;
+      showToast('出発目視確認者をコピーしました', 'success');
+    }
+
+    function setCheckMode(prefix, mode) {
+      if (prefix === 'dep') state.depCheckMode = mode;
+      else state.retCheckMode = mode;
+
+      const bulkBtn = document.getElementById(`${prefix}-mode-bulk`);
+      const indivBtn = document.getElementById(`${prefix}-mode-indiv`);
+      const bulkView = document.getElementById(`${prefix}-bulk-view`);
+      const indivView = document.getElementById(`${prefix}-indiv-view`);
+
+      if (mode === '一括') {
+        bulkBtn.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition';
+        indivBtn.className = 'px-3 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white transition';
+        bulkView.classList.remove('hidden');
+        indivView.classList.add('hidden');
+      } else {
+        indivBtn.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-amber-400/20 text-amber-300 border border-amber-400/30 transition';
+        bulkBtn.className = 'px-3 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white transition';
+        bulkView.classList.add('hidden');
+        indivView.classList.remove('hidden');
+      }
+    }
+
+    function toggleInspectionItem(prefix, item, btn) {
+      const set = prefix === 'dep' ? state.depSelectedItems : state.retSelectedItems;
+      if (set.has(item)) {
+        set.delete(item);
+        btn.className = 'px-2 py-1.5 rounded text-xs font-medium border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 text-center transition';
+      } else {
+        set.add(item);
+        btn.className = 'px-2 py-1.5 rounded text-xs font-bold border border-amber-400 bg-amber-400/20 text-amber-200 text-center transition';
+      }
+    }
+
+    function resetInspectionButtons(prefix) {
+      const container = document.getElementById(`${prefix}-items-grid`);
+      if (!container) return;
+      container.querySelectorAll('button').forEach(btn => {
+        btn.className = 'px-2 py-1.5 rounded text-xs font-medium border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 text-center transition';
+      });
+    }
+
+    function restoreInspectionDetail(prefix, mode, detailStr) {
+      const set = prefix === 'dep' ? state.depSelectedItems : state.retSelectedItems;
+      set.clear();
+      resetInspectionButtons(prefix);
+      const noteInput = document.getElementById(`f_${prefix === 'dep' ? 'departure' : 'return'}_check_note`);
+      noteInput.value = '';
+
+      if (mode === '個別' && detailStr) {
+        const [itemsPart, notePart] = detailStr.split(' / メモ: ');
+        if (itemsPart) {
+          itemsPart.split(',').map(s => s.trim()).forEach(item => {
+            if (INSPECTION_ITEMS.includes(item)) set.add(item);
+          });
+        }
+        if (notePart) noteInput.value = notePart;
+        const container = document.getElementById(`${prefix}-items-grid`);
+        container.querySelectorAll('button').forEach(btn => {
+          if (set.has(btn.dataset.item)) {
+            btn.className = 'px-2 py-1.5 rounded text-xs font-bold border border-amber-400 bg-amber-400/20 text-amber-200 text-center transition';
+          }
+        });
+      }
+    }
+
+    function buildCheckDetailString(prefix) {
+      const mode = prefix === 'dep' ? state.depCheckMode : state.retCheckMode;
+      if (mode === '一括') return '全項目異常なし';
+      const set = prefix === 'dep' ? state.depSelectedItems : state.retSelectedItems;
+      const note = document.getElementById(`f_${prefix === 'dep' ? 'departure' : 'return'}_check_note`).value.trim();
+      const itemsText = set.size > 0 ? Array.from(set).join(', ') : '項目未選択';
+      return note ? `${itemsText} / メモ: ${note}` : itemsText;
+    }
+
+    // Photo Handling
+    function handlePhotoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          state.photoUrls.push(e.target.result);
+          renderPhotoPreviews();
+        };
+        reader.readAsDataURL(file);
+      });
+      event.target.value = '';
+    }
+
+    function confirmAddPhotoUrl() {
+      const input = document.getElementById('photo-url-input-field');
+      const url = input.value.trim();
+      if (url) {
+        state.photoUrls.push(url);
+        renderPhotoPreviews();
+        input.value = '';
+        closeModal('photo-url-modal');
+        showToast('写真URLを追加しました', 'success');
+      } else {
+        showToast('URLを入力してください', 'warning');
+      }
+    }
+
+    function removePhoto(index) {
+      state.photoUrls.splice(index, 1);
+      renderPhotoPreviews();
+    }
+
+    function renderPhotoPreviews() {
+      const container = document.getElementById('photo-preview-list');
+      if (state.photoUrls.length === 0) {
+        container.innerHTML = '';
+        return;
+      }
+      container.innerHTML = state.photoUrls.map((src, idx) => `
+        <div class="relative group w-16 h-16 rounded-lg overflow-hidden border border-slate-700 bg-slate-950">
+          <img src="${src}" alt="車両写真${idx + 1}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/64x64/1e293b/94a3b8?text=IMG'" />
+          <button type="button" onclick="removePhoto(${idx})" class="absolute top-0.5 right-0.5 bg-rose-600 text-white rounded-full p-0.5 opacity-90 hover:opacity-100">
+            <i data-lucide="x" class="w-3 h-3"></i>
+          </button>
+        </div>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateStickyBanner() {
+      const driver = document.getElementById('f_driver_name').value.trim() || '未入力';
+      const retTime = document.getElementById('f_return_time').value;
+      const currOdo = document.getElementById('f_curr_odometer_km').value;
+      const isComplete = Boolean(retTime && currOdo !== '');
+
+      document.getElementById('sticky-log-id').textContent = state.editingLogId || '新規作成';
+      document.getElementById('sticky-driver').textContent = driver;
+
+      const badge = document.getElementById('sticky-status-badge');
+      if (isComplete) {
+        badge.textContent = '完了';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold border bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+      } else if (state.editingLogId) {
+        badge.textContent = '運行中';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold border bg-amber-400/15 text-amber-300 border-amber-400/30';
+      } else {
+        badge.textContent = '新規入力（運行中）';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold border bg-sky-500/15 text-sky-400 border-sky-500/30';
+      }
+    }
+
+    // ==========================================
+    // 4. SAVE & CLOUD SYNC LOGIC
+    // ==========================================
+    async function handleFormSubmit(event) {
+      event.preventDefault();
+
+      const vehicle = state.vehicles.find(v => v.vehicle_id === state.selectedVehicleId) || {
+        vehicle_id: state.selectedVehicleId,
+        display_name: state.selectedVehicleId
+      };
+
+      const prevOdo = parseFloat(document.getElementById('f_prev_odometer_km').value) || 0;
+      const currOdoRaw = document.getElementById('f_curr_odometer_km').value;
+      const currOdo = currOdoRaw !== '' ? parseFloat(currOdoRaw) : '';
+      const dist = currOdo !== '' ? Math.round((currOdo - prevOdo) * 10) / 10 : '';
+      const retTime = document.getElementById('f_return_time').value;
+
+      // Status rule: 帰社時間と帰社走行距離が揃っていれば「完了」、未完了であれば「運行中」
+      const status = (retTime && currOdo !== '') ? '完了' : '運行中';
+      const nowIso = new Date().toLocaleString('ja-JP');
+      const driverName = document.getElementById('f_driver_name').value.trim();
+
+      const logId = state.editingLogId || `LOG-${new Date().toISOString().slice(0,10).replace(/-/g,'')}-${Math.floor(1000 + Math.random()*9000)}`;
+
+      const record = {
+        log_id: logId,
+        status,
+        vehicle_id: vehicle.vehicle_id,
+        vehicle_display: vehicle.display_name,
+        trip_date: document.getElementById('f_trip_date').value,
+        department: document.getElementById('f_department').value.trim(),
+        driver_name: driverName,
+        destination: document.getElementById('f_destination').value.trim(),
+        prev_odometer_km: prevOdo,
+        curr_odometer_km: currOdo,
+        distance_km: dist,
+        departure_time: document.getElementById('f_departure_time').value,
+        departure_alcohol_val: parseFloat(document.getElementById('f_departure_alcohol_val').value) || 0,
+        departure_visual_checker: document.getElementById('f_departure_visual_checker').value.trim(),
+        departure_check_mode: state.depCheckMode,
+        departure_check_detail: buildCheckDetailString('dep'),
+        return_time: retTime,
+        return_alcohol_val: parseFloat(document.getElementById('f_return_alcohol_val').value) || 0,
+        return_visual_checker: document.getElementById('f_return_visual_checker').value.trim(),
+        return_check_mode: state.retCheckMode,
+        return_check_detail: buildCheckDetailString('ret'),
+        safety_manager_name: document.getElementById('f_safety_manager_name').value.trim(),
+        pre_drive_checked: document.getElementById('f_pre_drive_checked').checked,
+        photo_urls: state.photoUrls.join(', '),
+        updated_at: nowIso,
+        updated_by: driverName || 'システム入力'
+      };
+
+      const existingIdx = state.records.findIndex(r => r.log_id === logId);
+      if (existingIdx >= 0) {
+        state.records[existingIdx] = record;
+      } else {
+        state.records.unshift(record);
+      }
+
+      if (currOdo !== '' && currOdo > (vehicle.current_odometer_km || 0)) {
+        vehicle.current_odometer_km = currOdo;
+      }
+
+      saveToLocalStorage();
+      refreshAllViews();
+      state.editingLogId = logId;
+      updateStickyBanner();
+      checkOngoingForSelectedVehicle();
+
+      showToast(`運行記録を「${status}」として保存しました（ID: ${logId}）`, 'success');
+
+      if (state.gasUrl) {
+        await pushRecordToCloud(record);
+      }
+    }
+
+    async function pushRecordToCloud(record) {
+      try {
+        updateSyncBadge('syncing', 'スプレッドシート送信中...');
+        await fetch(state.gasUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'upsertRecord', record })
+        });
+        updateSyncBadge('connected', 'スプレッドシート同期済');
+      } catch (err) {
+        updateSyncBadge('error', 'クラウド送信エラー');
+        showToast('スプレッドシートへの送信に失敗しました（ローカルには保存済）', 'error');
+      }
+    }
+
+    async function syncFromCloud(manual = false) {
+      if (!state.gasUrl) {
+        if (manual) openModal('settings-modal');
+        return;
+      }
+      try {
+        updateSyncBadge('syncing', '同期中...');
+        const res = await fetch(`${state.gasUrl}?action=getAll`);
+        const data = await res.json();
+        if (Array.isArray(data.records)) state.records = data.records;
+        if (Array.isArray(data.vehicles) && data.vehicles.length > 0) state.vehicles = data.vehicles;
+        if (Array.isArray(data.employees) && data.employees.length > 0) state.employees = data.employees;
+        saveToLocalStorage();
+        populateMasterSelects();
+        refreshAllViews();
+        updateSyncBadge('connected', 'スプレッドシート同期済');
+        if (manual) showToast('スプレッドシートから最新データを同期しました', 'success');
+      } catch (e) {
+        updateSyncBadge('error', '同期エラー');
+        if (manual) showToast('スプレッドシートからの取得に失敗しました。URLと公開設定を確認してください。', 'error');
+      }
+    }
+
+    function updateSyncBadge(status, text) {
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-label');
+      label.textContent = text;
+      if (status === 'connected') dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      else if (status === 'syncing') dot.className = 'w-2 h-2 rounded-full bg-sky-400 animate-ping';
+      else if (status === 'error') dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+      else dot.className = 'w-2 h-2 rounded-full bg-amber-300';
+    }
+
+    // ==========================================
+    // 5. LIST & ANALYTICS RENDERING
+    // ==========================================
+    function switchTab(tab) {
+      const formSec = document.getElementById('view-form');
+      const listSec = document.getElementById('view-list');
+      const btnForm = document.getElementById('tab-btn-form');
+      const btnList = document.getElementById('tab-btn-list');
+
+      if (tab === 'form') {
+        formSec.classList.remove('hidden');
+        listSec.classList.add('hidden');
+        btnForm.className = 'flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold border-b-2 border-sky-400 text-sky-400 transition';
+        btnList.className = 'flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition';
+      } else {
+        formSec.classList.add('hidden');
+        listSec.classList.remove('hidden');
+        btnList.className = 'flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold border-b-2 border-sky-400 text-sky-400 transition';
+        btnForm.className = 'flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition';
+        refreshAllViews();
+      }
+    }
+
+    function refreshAllViews() {
+      renderOngoingCards();
+      renderSummaries();
+      renderRecordsTable();
+    }
+
+    function renderOngoingCards() {
+      const ongoing = state.records.filter(r => r.status === '運行中');
+      document.getElementById('active-trips-count').textContent = ongoing.length;
+      const container = document.getElementById('ongoing-list-container');
+
+      if (ongoing.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-xs text-slate-400 bg-slate-950/60 border border-slate-800 rounded-lg p-4 text-center">現在「運行中」の車両はありません。</div>`;
+        return;
+      }
+
+      container.innerHTML = ongoing.map(r => `
+        <div onclick="loadRecordIntoForm('${r.log_id}')"
+          class="bg-slate-950 hover:bg-slate-800/70 border border-amber-400/30 rounded-xl p-3.5 cursor-pointer transition flex items-center justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">運行中</span>
+              <span class="text-xs font-bold text-white truncate">${r.vehicle_display}</span>
+            </div>
+            <p class="text-xs text-slate-300">運転者: <span class="font-semibold">${r.driver_name}</span>（${r.department}）</p>
+            <p class="text-[11px] text-slate-400 font-mono">${r.trip_date} ${r.departure_time || '--:--'} 出発 / 行先: ${r.destination}</p>
+          </div>
+          <span class="shrink-0 px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-bold">帰社入力</span>
+        </div>
+      `).join('');
+    }
+
+    function renderSummaries() {
+      const vBody = document.getElementById('vehicle-summary-tbody');
+      vBody.innerHTML = state.vehicles.map(v => {
+        const vRecs = state.records.filter(r => r.vehicle_id === v.vehicle_id);
+        const totalDist = vRecs.reduce((sum, r) => sum + (Number(r.distance_km) > 0 ? Number(r.distance_km) : 0), 0);
+        return `
+          <tr class="hover:bg-slate-800/40">
+            <td class="py-2 px-2 font-medium text-slate-200">${v.display_name}</td>
+            <td class="py-2 px-2 text-right font-mono text-slate-300">${vRecs.length}回</td>
+            <td class="py-2 px-2 text-right font-mono text-sky-400 font-semibold">${totalDist.toLocaleString()} km</td>
+            <td class="py-2 px-2 text-right font-mono text-slate-400">${Number(v.current_odometer_km || 0).toLocaleString()} km</td>
+          </tr>
+        `;
+      }).join('');
+
+      const monthMap = {};
+      state.records.forEach(r => {
+        const ym = (r.trip_date || '不明').slice(0, 7);
+        if (!monthMap[ym]) monthMap[ym] = { count: 0, dist: 0, indiv: 0 };
+        monthMap[ym].count += 1;
+        monthMap[ym].dist += Number(r.distance_km) > 0 ? Number(r.distance_km) : 0;
+        if (r.departure_check_mode === '個別' || r.return_check_mode === '個別') monthMap[ym].indiv += 1;
+      });
+
+      const mBody = document.getElementById('monthly-summary-tbody');
+      const months = Object.keys(monthMap).sort().reverse();
+      if (months.length === 0) {
+        mBody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-slate-500">記録データがありません</td></tr>`;
+      } else {
+        mBody.innerHTML = months.map(ym => `
+          <tr class="hover:bg-slate-800/40">
+            <td class="py-2 px-2 font-mono text-slate-200">${ym}</td>
+            <td class="py-2 px-2 text-right font-mono text-slate-300">${monthMap[ym].count}件</td>
+            <td class="py-2 px-2 text-right font-mono text-emerald-400 font-semibold">${monthMap[ym].dist.toLocaleString()} km</td>
+            <td class="py-2 px-2 text-right font-mono text-amber-300">${monthMap[ym].indiv}件</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function renderRecordsTable() {
+      const fVeh = document.getElementById('filter-vehicle').value;
+      const fStat = document.getElementById('filter-status').value;
+
+      const filtered = state.records.filter(r => {
+        if (fVeh !== 'ALL' && r.vehicle_id !== fVeh) return false;
+        if (fStat !== 'ALL' && r.status !== fStat) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById('records-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-500">該当する運行記録がありません</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const badge = r.status === '完了'
+          ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">完了</span>`
+          : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30">運行中</span>`;
+        const alcoholWarn = (Number(r.departure_alcohol_val) > 0 || Number(r.return_alcohol_val) > 0)
+          ? `<span class="ml-1 text-rose-500 font-bold" title="アルコール検知警告">⚠</span>` : '';
+
+        return `
+          <tr onclick="loadRecordIntoForm('${r.log_id}')" class="hover:bg-slate-800/60 cursor-pointer transition">
+            <td class="py-2.5 px-3 whitespace-nowrap">${badge}${alcoholWarn}</td>
+            <td class="py-2.5 px-3 font-mono whitespace-nowrap">
+              <div class="text-slate-200">${r.trip_date}</div>
+              <div class="text-[11px] text-slate-400">${r.departure_time || '--:--'} → ${r.return_time || '--:--'}</div>
+            </td>
+            <td class="py-2.5 px-3 font-medium text-slate-200">${r.vehicle_display}</td>
+            <td class="py-2.5 px-3">
+              <div class="text-slate-200 font-medium">${r.driver_name}</div>
+              <div class="text-[11px] text-slate-400">${r.department}</div>
+            </td>
+            <td class="py-2.5 px-3 text-slate-300 max-w-[160px] truncate">${r.destination}</td>
+            <td class="py-2.5 px-3 text-right font-mono text-sky-400 font-semibold whitespace-nowrap">
+              ${r.distance_km !== '' && r.distance_km !== null ? `${Number(r.distance_km).toLocaleString()} km` : '--'}
+            </td>
+            <td class="py-2.5 px-3 text-center">
+              <button type="button" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-slate-300 text-[11px] font-semibold transition">編集</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 6. SETTINGS, MASTER & QR GENERATOR
+    // ==========================================
+    function saveGasEndpoint() {
+      const url = document.getElementById('gas-endpoint-input').value.trim();
+      state.gasUrl = url;
+      localStorage.setItem(STORAGE_KEYS.GAS_URL, url);
+      if (url) {
+        updateSyncBadge('connected', 'スプレッドシート連携設定済');
+        showToast('GAS連携URLを保存しました。同期を実行します...', 'success');
+        syncFromCloud(true);
+      } else {
+        updateSyncBadge('local', 'ローカル保存モード');
+        showToast('ローカル保存モードに切り替えました', 'info');
+      }
+    }
+
+    function resetDefaultMasters() {
+      state.vehicles = JSON.parse(JSON.stringify(DEFAULT_VEHICLES));
+      state.employees = JSON.parse(JSON.stringify(DEFAULT_EMPLOYEES));
+      saveToLocalStorage();
+      populateMasterSelects();
+      renderSettingsModalContent();
+      startNewRecordForCurrentVehicle();
+      showToast('初期車両・社員マスタを復元しました', 'success');
+    }
+
+    function renderSettingsModalContent() {
+      const vContainer = document.getElementById('vehicle-master-list');
+      vContainer.innerHTML = state.vehicles.map((v, idx) => `
+        <div class="grid grid-cols-12 gap-2 items-center bg-slate-950 p-2 rounded-lg border border-slate-800">
+          <input type="text" value="${v.vehicle_id}" onchange="updateVehicleMaster(${idx}, 'vehicle_id', this.value)"
+            class="col-span-3 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs font-mono text-sky-400" placeholder="V01" />
+          <input type="text" value="${v.display_name}" onchange="updateVehicleMaster(${idx}, 'display_name', this.value)"
+            class="col-span-6 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white" placeholder="車種・ナンバー" />
+          <input type="number" value="${v.current_odometer_km || 0}" onchange="updateVehicleMaster(${idx}, 'current_odometer_km', Number(this.value))"
+            class="col-span-2 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs font-mono text-right text-slate-300" />
+          <button type="button" onclick="removeVehicleMaster(${idx})" class="col-span-1 text-rose-400 hover:text-rose-300 flex justify-center">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+
+      const baseUrl = window.location.href.split('?')[0];
+      const qrContainer = document.getElementById('qr-url-list');
+      qrContainer.innerHTML = state.vehicles.map(v => {
+        const fullUrl = `${baseUrl}?vehicle=${encodeURIComponent(v.vehicle_id)}`;
+        return `
+          <div class="flex items-center justify-between gap-2 bg-slate-950 px-3 py-2 rounded-lg border border-slate-800 text-xs">
+            <div class="truncate">
+              <span class="font-bold text-slate-200 mr-2">${v.display_name}</span>
+              <span class="font-mono text-[11px] text-sky-400">${fullUrl}</span>
+            </div>
+            <button type="button" onclick="copyText('${fullUrl}')" class="shrink-0 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px]">URLコピー</button>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function addVehicleMasterRow() {
+      const nextNum = state.vehicles.length + 1;
+      const vid = `V${String(nextNum).padStart(2, '0')}`;
+      state.vehicles.push({ vehicle_id: vid, display_name: `新規車両 ${vid}`, current_odometer_km: 0 });
+      saveToLocalStorage();
+      populateMasterSelects();
+      renderSettingsModalContent();
+    }
+
+    function updateVehicleMaster(idx, key, val) {
+      state.vehicles[idx][key] = val;
+      saveToLocalStorage();
+      populateMasterSelects();
+      renderSettingsModalContent();
+    }
+
+    function removeVehicleMaster(idx) {
+      if (state.vehicles.length <= 1) {
+        showToast('最低1台の車両が必要です', 'warning');
+        return;
+      }
+      state.vehicles.splice(idx, 1);
+      saveToLocalStorage();
+      populateMasterSelects();
+      renderSettingsModalContent();
+    }
+
+    // ==========================================
+    // 7. FILE I/O, EXPORT & DATA INSPECTOR
+    // ==========================================
+    function setupDragAndDrop() {
+      const dz = document.getElementById('drop-zone');
+      if (!dz) return;
+      dz.addEventListener('dragover', e => {
+        e.preventDefault();
+        dz.classList.add('border-sky-400', 'bg-sky-500/10');
+      });
+      dz.addEventListener('dragleave', () => {
+        dz.classList.remove('border-sky-400', 'bg-sky-500/10');
+      });
+      dz.addEventListener('drop', e => {
+        e.preventDefault();
+        dz.classList.remove('border-sky-400', 'bg-sky-500/10');
+        const file = e.dataTransfer.files[0];
+        if (file) processImportedFile(file);
+      });
+    }
+
+    async function triggerFileImport() {
+      if (window.showOpenFilePicker) {
+        try {
+          const [handle] = await window.showOpenFilePicker({
+            types: [{
+              description: '運行記録データ (CSV / JSON)',
+              accept: { 'text/csv': ['.csv'], 'application/json': ['.json'] }
+            }],
+            multiple: false
+          });
+          const file = await handle.getFile();
+          await processImportedFile(file);
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+      const input = document.getElementById('fallback-file-input');
+      input.value = '';
+      input.click();
+    }
+
+    function handleFallbackFileInput(e) {
+      const file = e.target.files[0];
+      if (file) processImportedFile(file);
+      e.target.value = '';
+    }
+
+    async function processImportedFile(file) {
+      const ext = file.name.split('.').pop().toLowerCase();
+      if (!['csv', 'json'].includes(ext)) {
+        showToast(`非対応のファイル形式（.${ext}）です。.csv または .json を選択してください。`, 'error');
+        return;
+      }
+      try {
+        const text = await file.text();
+        if (ext === 'json') {
+          const parsed = JSON.parse(text);
+          if (Array.isArray(parsed)) state.records = parsed;
+          else if (parsed.records) {
+            state.records = parsed.records;
+            if (Array.isArray(parsed.vehicles) && parsed.vehicles.length > 0) state.vehicles = parsed.vehicles;
+            if (Array.isArray(parsed.employees) && parsed.employees.length > 0) state.employees = parsed.employees;
+          }
+        } else {
+          const rows = parseCsv(text);
+          if (rows.length > 1) {
+            const headers = rows[0];
+            const imported = rows.slice(1).filter(r => r[0] && r[0].startsWith('LOG-')).map(r => {
+              const obj = {};
+              headers.forEach((h, i) => obj[h] = r[i] ?? '');
+              return obj;
+            });
+            if (imported.length > 0) state.records = imported;
+          }
+        }
+        saveToLocalStorage();
+        populateMasterSelects();
+        refreshAllViews();
+        runDataInspector();
+        showToast(`「${file.name}」からデータを読み込みました`, 'success');
+      } catch (err) {
+        showToast('ファイルの解析に失敗しました。フォーマットを確認してください。', 'error');
+      }
+    }
+
+    function parseCsv(text) {
+      return text.split(/\r?\n/).filter(line => line.trim()).map(line => {
+        const result = [];
+        let cur = '', inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') inQuotes = !inQuotes;
+          else if (ch === ',' && !inQuotes) { result.push(cur); cur = ''; }
+          else cur += ch;
+        }
+        result.push(cur);
+        return result;
+      });
+    }
+
+    function buildExportPayload() {
+      const format = document.getElementById('export-format').value;
+      const baseName = document.getElementById('export-filename').value.trim() || '社有車運行記録';
+      const filename = `${baseName}.${format}`;
+
+      if (format === 'json') {
+        const content = JSON.stringify({
+          exported_at: new Date().toISOString(),
+          vehicles: state.vehicles,
+          employees: state.employees,
+          records: state.records
+        }, null, 2);
+        return { filename, content, mime: 'application/json' };
+      } else {
+        const headers = [
+          'log_id','status','vehicle_id','vehicle_display','trip_date','department','driver_name','destination',
+          'prev_odometer_km','curr_odometer_km','distance_km','departure_time','departure_alcohol_val',
+          'departure_visual_checker','departure_check_mode','departure_check_detail','return_time',
+          'return_alcohol_val','return_visual_checker','return_check_mode','return_check_detail',
+          'safety_manager_name','pre_drive_checked','photo_urls','updated_at','updated_by'
+        ];
+        const lines = [headers.join(',')];
+        state.records.forEach(rec => {
+          const row = headers.map(h => {
+            const val = rec[h] ?? '';
+            const str = String(val).replace(/"/g, '""');
+            return `"${str}"`;
+          });
+          lines.push(row.join(','));
+        });
+        return { filename, content: '\uFEFF' + lines.join('\r\n'), mime: 'text/csv;charset=utf-8;' };
+      }
+    }
+
+    async function exportDataWithPicker() {
+      const { filename, content } = buildExportPayload();
+      if (window.showSaveFilePicker) {
+        try {
+          const handle = await window.showSaveFilePicker({ suggestedName: filename });
+          const writable = await handle.createWritable();
+          await writable.write(content);
+          await writable.close();
+          showToast(`「${filename}」を指定した場所へ保存しました`, 'success');
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+      exportDataDirectDownload();
+    }
+
+    function exportDataDirectDownload() {
+      const { filename, content, mime } = buildExportPayload();
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`「${filename}」をダウンロードしました`, 'success');
+    }
+
+    function openDataInNewTab() {
+      const { content, mime } = buildExportPayload();
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank');
+    }
+
+    function runDataInspector() {
+      const ongoingCount = state.records.filter(r => r.status === '運行中').length;
+      const completedCount = state.records.filter(r => r.status === '完了').length;
+      const alcoholAlerts = state.records.filter(r => Number(r.departure_alcohol_val) > 0 || Number(r.return_alcohol_val) > 0).length;
+      const negativeDist = state.records.filter(r => r.distance_km !== '' && Number(r.distance_km) < 0).length;
+
+      const report = {
+        schema_version: '24_columns_v1',
+        total_records: state.records.length,
+        status_breakdown: { ongoing: ongoingCount, completed: completedCount },
+        anomalies: {
+          alcohol_over_zero: alcoholAlerts,
+          odometer_reversal: negativeDist
+        },
+        masters: {
+          vehicles: state.vehicles.length,
+          employees: state.employees.length
+        },
+        cloud_sync_configured: Boolean(state.gasUrl)
+      };
+      document.getElementById('inspector-output').textContent = JSON.stringify(report, null, 2);
+    }
+
+    // ==========================================
+    // 8. MODAL & TOAST UTILITIES
+    // ==========================================
+    function openModal(id) {
+      if (id === 'io-modal') runDataInspector();
+      if (id === 'settings-modal') renderSettingsModalContent();
+      document.getElementById(id).classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function copyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('URLをクリップボードにコピーしました', 'success');
+      } catch (e) {
+        showToast('コピーに失敗しました', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-slate-900 border-emerald-500 text-emerald-300',
+        error: 'bg-slate-900 border-rose-500 text-rose-300',
+        warning: 'bg-slate-900 border-amber-400 text-amber-300',
+        info: 'bg-slate-900 border-sky-400 text-sky-300',
+      };
+      const icons = {
+        success: 'check-circle',
+        error: 'alert-octagon',
+        warning: 'alert-triangle',
+        info: 'info',
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-xs font-semibold transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      if (window.lucide) lucide.createIcons();
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
